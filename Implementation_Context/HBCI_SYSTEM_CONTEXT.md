@@ -182,3 +182,47 @@ Single-page cybernetic dashboard in [`index.html`](file:///d:/BCI-BCI/HBCI-Proje
 4. **Review Full Research Paper & Academic Verification Report:**
    See [`Implementation_Context/theory+report/neuromuscular_biometric_verification_report.md`](file:///d:/BCI-BCI/HBCI-Project-2k26-/Implementation_Context/theory+report/neuromuscular_biometric_verification_report.md).
 
+
+---
+
+## 8. Enrollment Studio — Live Signal Monitoring (Added 2026-10-30)
+
+### Features Added to `index.html`
+All changes are pure Vanilla JS + HTML5 Canvas + Tailwind CSS. No backend changes.
+
+#### New UI Elements (per card: relax / clench / flex)
+- **`enr-intensity-{gesture}`** — Live intensity bar (0–100%), color-coded:
+  - Green (< 20%): Rest/low
+  - Amber (20–60%): Moderate contraction
+  - Red (> 60%): High burst
+- **`enr-quality-{gesture}`** — Text quality label: `NO SIGNAL`, `✔ REST — READY TO RECORD`, `⚡ MODERATE CONTRACTION`, `💪 MAX BURST DETECTED`
+- **`enr-stat-pts-{gesture}`** — Sample count after capture (was missing before)
+- Canvas widened from `width="180"` → `width="320"` for higher resolution waveform
+
+#### New JS Function: `drawEnrollmentLiveCanvases()`
+- Called inside `animate()` rAF loop when `activeTab === 'enrollment'`
+- Draws live oscilloscope waveform (last 300 samples, ~0.6s) in each token canvas
+- Accent color: cyan (relax), emerald (clench), pink (flex)
+- Pulsing `REC` dot + live `RMS:X.X` overlay while recording is active
+- Intensity bar and quality label update at ~60 Hz
+- Respects `alreadyDone` flag: after 4s capture, `renderMiniTokenCanvas()` owns the canvas
+
+#### Pre-Recording REST Gate in `recordEnrollToken()`
+- Computes RMS from last 100 samples before allowing recording to start
+- **REST token**: rejects if `gateRms > 18` (arm already contracting)
+- **CLENCH/FLEX tokens**: warns if `gateRms < 3` (no electrode contact)
+- User sees inline HTML error message in `enr-save-status`
+
+#### Post-Recording Summary
+- After 4s capture: shows sample count in `enr-stat-pts-{gesture}`
+- Quality label changes to `CAPTURED N pts` (green) or `ONLY N pts — SHORT` (amber)
+- `enrollActiveGesture` reset to null → live waveform stops overwriting canvas
+
+#### `resetEnrollTokens()` Extended
+- Now also resets `enr-stat-pts-*`, `enr-quality-*`, `enr-intensity-*` back to defaults
+
+### Signal Quality Thresholds (tuned to real hardware)
+Based on empirical registry data (`HBCI_SYSTEM_CONTEXT.md §3`):
+- `subject_03` (Bharath) relax RMS: **2.65 µV** → gate threshold: **18 ADC units**
+- `subject_02` (Ashoka) relax RMS: **5.86 µV**
+- MAX_RMS for intensity bar: **80 ADC units** (≈ strong full clench)

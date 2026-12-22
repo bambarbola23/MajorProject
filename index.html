@@ -659,14 +659,27 @@
                                     </div>
                                     <p class="text-3xs text-gray-400 mb-2">Rest forearm flat on desk, relax fingers completely.</p>
                                     
+                                    <!-- Live Oscilloscope Canvas -->
                                     <div class="bg-slate-950 rounded-lg p-1 border border-slate-900 h-16 flex items-center justify-center relative overflow-hidden">
-                                        <canvas id="enr-canvas-relax" width="180" height="55" class="w-full h-full block"></canvas>
+                                        <canvas id="enr-canvas-relax" width="320" height="55" class="w-full h-full block"></canvas>
                                         <span id="enr-placeholder-relax" class="absolute text-3xs text-slate-600 font-mono-plex pointer-events-none">NO DATA</span>
                                     </div>
 
-                                    <div class="grid grid-cols-2 gap-1 text-3xs font-mono-plex text-gray-400 mt-2 bg-slate-950/60 p-1.5 rounded-lg border border-slate-900">
+                                    <!-- Live Intensity Bar -->
+                                    <div class="mt-1.5 px-0.5">
+                                        <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                                            <div id="enr-intensity-relax" class="h-full rounded-full bg-emerald-400 transition-all duration-100" style="width:0%"></div>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-0.5">
+                                            <span class="text-3xs font-mono-plex text-gray-500">INTENSITY</span>
+                                            <span id="enr-quality-relax" class="text-3xs font-mono-plex font-bold text-gray-500">WAITING...</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-1 text-3xs font-mono-plex text-gray-400 mt-1.5 bg-slate-950/60 p-1.5 rounded-lg border border-slate-900">
                                         <div>RMS: <span id="enr-stat-rms-relax" class="text-white">--</span></div>
                                         <div>Peak: <span id="enr-stat-peak-relax" class="text-white">--</span></div>
+                                        <div>Pts: <span id="enr-stat-pts-relax" class="text-white">--</span></div>
                                     </div>
                                 </div>
 
@@ -689,14 +702,27 @@
                                     </div>
                                     <p class="text-3xs text-gray-400 mb-2">Clench fist tightly with maximum voluntary force.</p>
                                     
+                                    <!-- Live Oscilloscope Canvas -->
                                     <div class="bg-slate-950 rounded-lg p-1 border border-slate-900 h-16 flex items-center justify-center relative overflow-hidden">
-                                        <canvas id="enr-canvas-clench" width="180" height="55" class="w-full h-full block"></canvas>
+                                        <canvas id="enr-canvas-clench" width="320" height="55" class="w-full h-full block"></canvas>
                                         <span id="enr-placeholder-clench" class="absolute text-3xs text-slate-600 font-mono-plex pointer-events-none">NO DATA</span>
                                     </div>
 
-                                    <div class="grid grid-cols-2 gap-1 text-3xs font-mono-plex text-gray-400 mt-2 bg-slate-950/60 p-1.5 rounded-lg border border-slate-900">
+                                    <!-- Live Intensity Bar -->
+                                    <div class="mt-1.5 px-0.5">
+                                        <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                                            <div id="enr-intensity-clench" class="h-full rounded-full bg-emerald-400 transition-all duration-100" style="width:0%"></div>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-0.5">
+                                            <span class="text-3xs font-mono-plex text-gray-500">INTENSITY</span>
+                                            <span id="enr-quality-clench" class="text-3xs font-mono-plex font-bold text-gray-500">WAITING...</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-1 text-3xs font-mono-plex text-gray-400 mt-1.5 bg-slate-950/60 p-1.5 rounded-lg border border-slate-900">
                                         <div>RMS: <span id="enr-stat-rms-clench" class="text-white">--</span></div>
                                         <div>Peak: <span id="enr-stat-peak-clench" class="text-white">--</span></div>
+                                        <div>Pts: <span id="enr-stat-pts-clench" class="text-white">--</span></div>
                                     </div>
                                 </div>
 
@@ -719,14 +745,27 @@
                                     </div>
                                     <p class="text-3xs text-gray-400 mb-2">Flex wrist upward or downward firmly.</p>
                                     
+                                    <!-- Live Oscilloscope Canvas -->
                                     <div class="bg-slate-950 rounded-lg p-1 border border-slate-900 h-16 flex items-center justify-center relative overflow-hidden">
-                                        <canvas id="enr-canvas-flex" width="180" height="55" class="w-full h-full block"></canvas>
+                                        <canvas id="enr-canvas-flex" width="320" height="55" class="w-full h-full block"></canvas>
                                         <span id="enr-placeholder-flex" class="absolute text-3xs text-slate-600 font-mono-plex pointer-events-none">NO DATA</span>
                                     </div>
 
-                                    <div class="grid grid-cols-2 gap-1 text-3xs font-mono-plex text-gray-400 mt-2 bg-slate-950/60 p-1.5 rounded-lg border border-slate-900">
+                                    <!-- Live Intensity Bar -->
+                                    <div class="mt-1.5 px-0.5">
+                                        <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                                            <div id="enr-intensity-flex" class="h-full rounded-full bg-emerald-400 transition-all duration-100" style="width:0%"></div>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-0.5">
+                                            <span class="text-3xs font-mono-plex text-gray-500">INTENSITY</span>
+                                            <span id="enr-quality-flex" class="text-3xs font-mono-plex font-bold text-gray-500">WAITING...</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-1 text-3xs font-mono-plex text-gray-400 mt-1.5 bg-slate-950/60 p-1.5 rounded-lg border border-slate-900">
                                         <div>RMS: <span id="enr-stat-rms-flex" class="text-white">--</span></div>
                                         <div>Peak: <span id="enr-stat-peak-flex" class="text-white">--</span></div>
+                                        <div>Pts: <span id="enr-stat-pts-flex" class="text-white">--</span></div>
                                     </div>
                                 </div>
 
@@ -2529,6 +2568,148 @@
             ctx.shadowBlur = 0;
         }
 
+
+        // ─────────────────────────────────────────────────────────────────────
+        // ENROLLMENT LIVE OSCILLOSCOPE + INTENSITY ENGINE
+        // Renders live EMG waveform, intensity bar, quality label into each
+        // of the 3 enrollment token cards in real time.
+        // ─────────────────────────────────────────────────────────────────────
+        let enrollActiveGesture = null;
+
+        function drawEnrollmentLiveCanvases() {
+            const gestures = ['relax', 'clench', 'flex'];
+            const colors = { relax: '#22d3ee', clench: '#10b981', flex: '#ec4899' };
+            const MAX_RMS = 80; // ADC units — tuned to real hardware readings
+
+            // Use last 300 samples (~0.6s at 500 Hz) for live waveform preview
+            const pts = liveEmgBuffer.slice(-300);
+
+            // Compute live RMS & Peak
+            let liveRms = 0, livePeak = 0;
+            if (pts.length >= 10) {
+                let sumSq = 0;
+                for (let i = 0; i < pts.length; i++) {
+                    const c = pts[i] - 512;
+                    sumSq += c * c;
+                    if (Math.abs(c) > livePeak) livePeak = Math.abs(c);
+                }
+                liveRms = Math.sqrt(sumSq / pts.length);
+            }
+
+            // Derive quality label + color
+            let qualityText, qualityColor;
+            if (pts.length < 10) {
+                qualityText = 'NO SIGNAL';
+                qualityColor = '#94a3b8';
+            } else if (liveRms < 4) {
+                qualityText = 'NO SIGNAL / CHECK ELECTRODE';
+                qualityColor = '#f87171';
+            } else if (liveRms < 14) {
+                qualityText = '✔ REST — READY TO RECORD';
+                qualityColor = '#34d399';
+            } else if (liveRms < 45) {
+                qualityText = '⚡ MODERATE CONTRACTION';
+                qualityColor = '#fbbf24';
+            } else {
+                qualityText = '💪 MAX BURST DETECTED';
+                qualityColor = '#f87171';
+            }
+
+            // Intensity bar % (0-100)
+            const intensityPct = Math.min(100, (liveRms / MAX_RMS) * 100);
+
+            gestures.forEach(gesture => {
+                const isRecording = isEnrollRecording && enrollActiveGesture === gesture;
+                const alreadyDone = currentEnrollRecordings[gesture] &&
+                                    currentEnrollRecordings[gesture].length > 0;
+
+                // Always update intensity bar + quality label (live, even after done)
+                const intensityBar = document.getElementById('enr-intensity-' + gesture);
+                const qualityEl    = document.getElementById('enr-quality-'   + gesture);
+
+                if (intensityBar) {
+                    intensityBar.style.width = intensityPct + '%';
+                    intensityBar.style.backgroundColor =
+                        intensityPct > 60 ? '#f87171' :
+                        intensityPct > 20 ? '#fbbf24' : '#34d399';
+                }
+
+                if (qualityEl) {
+                    qualityEl.innerText    = qualityText;
+                    qualityEl.style.color  = qualityColor;
+                }
+
+                // Don't overwrite canvas if already done (renderMiniTokenCanvas owns it)
+                if (alreadyDone && !isRecording) return;
+
+                const canvas = document.getElementById('enr-canvas-' + gesture);
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width, h = canvas.height;
+
+                // Background
+                ctx.fillStyle = '#020617';
+                ctx.fillRect(0, 0, w, h);
+
+                // Center gridline
+                ctx.strokeStyle = 'rgba(99,102,241,0.15)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+                ctx.stroke();
+
+                if (pts.length < 2) {
+                    ctx.fillStyle = 'rgba(148,163,184,0.45)';
+                    ctx.font = '9px "IBM Plex Mono"';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Waiting for signal...', w / 2, h / 2 + 4);
+                    const ph = document.getElementById('enr-placeholder-' + gesture);
+                    if (ph) ph.style.display = 'none';
+                    return;
+                }
+
+                // Hide static placeholder
+                const ph = document.getElementById('enr-placeholder-' + gesture);
+                if (ph) ph.style.display = 'none';
+
+                // Draw waveform
+                const color = colors[gesture];
+                ctx.strokeStyle = color;
+                ctx.lineWidth   = 1.6;
+                ctx.shadowColor = color;
+                ctx.shadowBlur  = isRecording ? 6 : 2;
+                ctx.beginPath();
+                const step = w / Math.max(pts.length - 1, 1);
+                for (let i = 0; i < pts.length; i++) {
+                    const norm = (pts[i] - 512) / 512;
+                    const y    = (h / 2) - norm * (h / 2.2);
+                    if (i === 0) ctx.moveTo(0, y);
+                    else ctx.lineTo(i * step, y);
+                }
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                // REC dot + live RMS while actively recording
+                if (isRecording) {
+                    const pulse = Math.sin(Date.now() / 250) > 0;
+                    if (pulse) {
+                        ctx.fillStyle = '#f87171';
+                        ctx.beginPath();
+                        ctx.arc(w - 7, 7, 3.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = 'rgba(248,113,113,0.22)';
+                        ctx.beginPath();
+                        ctx.arc(w - 7, 7, 7, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = color;
+                    ctx.font = 'bold 8px "IBM Plex Mono"';
+                    ctx.textAlign = 'left';
+                    ctx.fillText('RMS:' + liveRms.toFixed(1), 4, 10);
+                }
+            });
+        }
+
         // Render Loop
         function animate() {
             timeOffset += 0.04;
@@ -2634,6 +2815,11 @@
 
             if (activeTab === 'vault-arena') {
                 drawArenaLiveOscilloscope();
+            }
+
+            // Enrollment live canvases — always run when enrollment tab is visible
+            if (activeTab === 'enrollment') {
+                drawEnrollmentLiveCanvases();
             }
 
             requestAnimationFrame(animate);
@@ -3480,12 +3666,33 @@
 
         function recordEnrollToken(gesture) {
             if (isEnrollRecording) return;
+
+            // ── PRE-RECORDING SIGNAL QUALITY GATE ──────────────────────────
+            const gateWindow = liveEmgBuffer.slice(-100);
+            const statusLabel = document.getElementById('enr-save-status');
+            if (gateWindow.length >= 50) {
+                let gsq = 0;
+                for (const v of gateWindow) { const c = v - 512; gsq += c * c; }
+                const gateRms = Math.sqrt(gsq / gateWindow.length);
+
+                if (gesture === 'relax' && gateRms > 18) {
+                    if (statusLabel) statusLabel.innerHTML = `<span style='color:#f87171;font-weight:700;'>&#9888; HIGH SIGNAL (RMS ${gateRms.toFixed(1)} > 18)! Fully relax arm before REST token.</span>`;
+                    const qEl = document.getElementById('enr-quality-relax');
+                    if (qEl) { qEl.innerText = 'RELAX ARM FIRST!'; qEl.style.color = '#f87171'; }
+                    return;
+                }
+                if ((gesture === 'clench' || gesture === 'flex') && gateRms < 3) {
+                    if (statusLabel) statusLabel.innerHTML = `<span style='color:#fbbf24;font-weight:700;'>&#9888; NO SIGNAL (RMS ${gateRms.toFixed(1)} < 3). Check electrode contact.</span>`;
+                    return;
+                }
+            }
+
             isEnrollRecording = true;
+            enrollActiveGesture = gesture;
 
             const btn = document.getElementById(`enr-btn-${gesture}`);
             const prog = document.getElementById(`enr-prog-${gesture}`);
             const tag = document.getElementById(`enr-tag-${gesture}`);
-            const statusLabel = document.getElementById('enr-save-status');
 
             if (btn) {
                 btn.className = "w-full py-1.5 rounded-xl bg-amber-600 text-white text-3xs font-bold transition shadow animate-pulse";
@@ -3518,10 +3725,24 @@
 
                     // Compute token metrics
                     const stats = calcSignalStats(slice);
-                    const rmsEl = document.getElementById(`enr-stat-rms-${gesture}`);
+                    const rmsEl  = document.getElementById(`enr-stat-rms-${gesture}`);
                     const peakEl = document.getElementById(`enr-stat-peak-${gesture}`);
-                    if (rmsEl) rmsEl.innerText = stats.rms.toFixed(1);
+                    const ptsEl  = document.getElementById(`enr-stat-pts-${gesture}`);
+                    if (rmsEl)  rmsEl.innerText  = stats.rms.toFixed(1);
                     if (peakEl) peakEl.innerText = stats.peak.toFixed(1);
+                    if (ptsEl)  ptsEl.innerText  = slice.length;
+                    // Post-capture quality summary
+                    const qualEl = document.getElementById(`enr-quality-${gesture}`);
+                    if (qualEl) {
+                        if (slice.length < 500) {
+                            qualEl.innerText   = `ONLY ${slice.length} pts — SHORT`;
+                            qualEl.style.color = '#fbbf24';
+                        } else {
+                            qualEl.innerText   = `CAPTURED ${slice.length} pts`;
+                            qualEl.style.color = '#34d399';
+                        }
+                    }
+                    enrollActiveGesture = null;
 
                     // Render mini canvas
                     renderMiniTokenCanvas(gesture, slice);
@@ -3611,9 +3832,16 @@
                     const ctx = canvas.getContext('2d');
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                 }
-                if (rmsEl) rmsEl.innerText = '--';
+                if (rmsEl)  rmsEl.innerText  = '--';
                 if (peakEl) peakEl.innerText = '--';
+                const ptsEl2 = document.getElementById(`enr-stat-pts-${g}`);
+                if (ptsEl2) ptsEl2.innerText = '--';
+                const qualEl = document.getElementById(`enr-quality-${g}`);
+                if (qualEl) { qualEl.innerText = 'WAITING...'; qualEl.style.color = ''; }
+                const intBar = document.getElementById(`enr-intensity-${g}`);
+                if (intBar) { intBar.style.width = '0%'; intBar.style.backgroundColor = ''; }
             });
+            enrollActiveGesture = null;
             const statusLabel = document.getElementById('enr-save-status');
             if (statusLabel) statusLabel.innerText = 'Tokens reset. Ready for new capture.';
         }

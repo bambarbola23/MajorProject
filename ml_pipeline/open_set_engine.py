@@ -192,6 +192,10 @@ def extract_cadence_envelope(raw_emg: List[int], fs: float = 500.0, target_len: 
     mx = float(np.max(env))
     if mx > 1e-3:
         env = env / mx
+        # Trim leading/trailing rest so DTW compares the active contraction burst
+        active_idx = np.where(env >= 0.15)[0]
+        if len(active_idx) >= 15:
+            env = env[active_idx[0]:active_idx[-1] + 1]
     else:
         env = np.zeros_like(env)
         
@@ -342,9 +346,14 @@ class OpenSetBiometricVerifier:
                         if "emg_raw" in rdf.columns:
                             raw_pts = rdf["emg_raw"].tolist()
                             if len(raw_pts) >= 100:
-                                feats = extract_open_set_features(raw_pts, fs=500.0)
+                                rec_fs = 500.0
+                                if "timestamp_ms" in rdf.columns and len(rdf["timestamp_ms"]) > 2:
+                                    dt = float(np.median(np.diff(rdf["timestamp_ms"].values)))
+                                    if dt > 0:
+                                        rec_fs = float(np.clip(round(1000.0 / dt), 100.0, 2000.0))
+                                feats = extract_open_set_features(raw_pts, fs=rec_fs)
                                 v = biometric_dict_to_vector(feats)
-                                e = extract_cadence_envelope(raw_pts, fs=500.0, target_len=80)
+                                e = extract_cadence_envelope(raw_pts, fs=rec_fs, target_len=80)
                                 owner_vectors.append(v)
                                 owner_envelopes.append(e)
                     except Exception as err:
@@ -363,18 +372,28 @@ class OpenSetBiometricVerifier:
         owner_arr = np.array(owner_vectors)
         owner_env_arr = np.array(owner_envelopes)
         
-        # Outlier-pruned centroid calculation using Median & MAD
-        if len(owner_arr) >= 5:
-            clean_owner_arr = owner_arr[:min(len(owner_arr), 8)]
-            clean_env_arr = owner_env_arr[:min(len(owner_env_arr), 8)]
-        else:
-            clean_owner_arr = owner_arr
-            clean_env_arr = owner_env_arr
+        clean_owner_arr = owner_arr
+        clean_env_arr = owner_env_arr
             
         self.owner_centroid = np.median(clean_owner_arr, axis=0)
         mad = np.median(np.abs(clean_owner_arr - self.owner_centroid), axis=0) * 1.4826
-        # Guarantee minimum physiologic scale (at least 18% of centroid) to prevent over-tightening
-        self.owner_scale = np.maximum(mad, np.abs(self.owner_centroid) * 0.18 + 1e-4)
+        # Minimum physiological scale floors prevent near-zero features (e.g., AR poles) from exploding z-scores
+        min_scales = np.array([
+            0.15,  # n_wl
+            1.00,  # n_peak
+            0.06,  # zcr
+            0.08,  # wamp
+            10.0,  # fmd
+            10.0,  # fmn
+            0.04,  # b1_ratio
+            0.06,  # b2_ratio
+            0.06,  # b3_ratio
+            0.10,  # ar1
+            0.10,  # ar2
+            0.10,  # ar3
+            0.10,  # ar4
+        ], dtype=float)
+        self.owner_scale = np.maximum(mad, np.maximum(np.abs(self.owner_centroid) * 0.18 + 1e-4, min_scales))
         self.owner_envelope = np.median(clean_env_arr, axis=0)
         
         # FMD is feature index 4 in BIOMETRIC_FEATURE_NAMES
@@ -431,8 +450,8 @@ class OpenSetBiometricVerifier:
         d_cads = [compute_fast_dtw(e, self.owner_envelope) for e in clean_env_arr]
         
         # Robust threshold bounds derived from empirical physiological variations
-        self.bio_threshold = round(float(np.clip(np.percentile(d_bios, 90.0) * 1.35, 1.95, 2.30)), 2)
-        self.cadence_threshold = round(float(np.clip(np.percentile(d_cads, 90.0) * 1.35, 0.080, 0.098)), 4)
+        self.bio_threshold = round(float(np.clip(np.percentile(d_bios, 90.0) * 1.45, 0.85, 1.35)), 2)
+        self.cadence_threshold = round(float(np.clip(np.percentile(d_cads, 90.0) * 1.45, 0.085, 0.125)), 4)
         self.confidence_threshold = 50.0
         self.calibrated_at = time.strftime("%Y-%m-%dT%H:%M:%SZ")
         

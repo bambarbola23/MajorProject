@@ -1,10 +1,10 @@
 {
-  "owner_id": "subject_02",
-  "owner_name": "Ashoka",
-  "bio_threshold": 1.95,
-  "cadence_threshold": 0.08,
+  "owner_id": "subject_09",
+  "owner_name": "adsh",
+  "bio_threshold": 0.85,
+  "cadence_threshold": 0.085,
   "confidence_threshold": 50.0,
-  "master_fmd": 126.0,
-  "calibrated_at": "2026-10-23T18:35:43Z",
+  "master_fmd": 112.0,
+  "calibrated_at": "2026-12-22T15:23:52Z",
   "eer_estimate": 1.8
 }
